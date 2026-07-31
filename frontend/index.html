@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Banking Guide</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>AI Banking Guide</h1>
+      <p>Upload documents, verify hashes, and follow guided government banking steps.</p>
+    </header>
+
+    <section class="card">
+      <h2>1. Document Upload & Hash</h2>
+      <p>Select a file, review its SHA-256 hash, and store it securely through the backend.</p>
+      <form id="upload-form">
+        <label>Title<input type="text" id="doc-title" placeholder="Document title" required /></label>
+        <label>Source<input type="text" id="doc-source" placeholder="Source/portal" /></label>
+        <label>File<input type="file" id="doc-file" accept=".txt,.pdf,.doc,.docx" required /></label>
+        <div class="hash-output">
+          <strong>Computed hash:</strong>
+          <span id="file-hash">No file selected</span>
+        </div>
+        <button type="submit">Upload Document</button>
+      </form>
+      <div id="upload-result" class="result"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. Guided Banking Portal</h2>
+      <p>This guide acts as a layer above government banking portals and asks for your permission before every redirect.</p>
+      <label>Permission note<input type="text" id="portal-note" placeholder="Optional note to store with confirmation" /></label>
+      <label>Portal API key<input type="password" id="portal-api-key" placeholder="Optional API key for portal access" /></label>
+      <div class="portal-list" id="portal-list"></div>
+      <div id="portal-feedback" class="result"></div>
+    </section>
+
+    <section class="card">
+      <h2>3. Extraction Demo</h2>
+      <p>Send text to the backend extractor and inspect the resulting structured response.</p>
+      <form id="extract-form">
+        <label>Document ID<input type="text" id="extract-doc-id" placeholder="doc-123" required /></label>
+        <label>Input Text<textarea id="extract-text" rows="4" placeholder="Paste the text to extract from"></textarea></label>
+        <label>Schema<textarea id="extract-schema" rows="3" placeholder='{"name":"string","amount":"number"}'></textarea></label>
+        <button type="submit">Run Extraction</button>
+      </form>
+      <div id="extract-result" class="result"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
